@@ -1,19 +1,18 @@
 const express = require('express');
 
 const app = express();
+app.get('/user', (req, res) => {
+  res.send({"firstName": 'shravak', 'lastName': 'choudhary'})
+})
 
-app.use('/hello', (req, res) => {
-  res.send('Hello hello hello!!');
+app.post('/user', (req, res) => {
+  res.send('Data Saved successfully to DB!!!')
 })
 
 app.use('/test', (req, res) => {
   res.send('Hello From server!!');
 })
 
-app.use('/', (req, res) => {
-  res.send('Hello from !!!!!');
-})
-
-app.listen(3000, () => {
-  console.log('Server is successfully listem on port 3000...');
+app.listen(7777, () => {
+  console.log('Server is successfully listem on port 7777...');
 });
