@@ -15,10 +15,23 @@ app.use('/test', (req, res, next) => {
   // res.send('1st Hello From server!!');
 }, 
 
-(req, res) => {
+(req, res, next) => {
   console.log('2st response');
-  res.send('2nd Hello From server!!');
-}
+  // res.send('2nd Hello From server!!');
+  next();
+})
+
+app.use('/test', 
+  [(req, res, next) => {
+    console.log('3st response');
+    next();
+    // res.send('1st Hello From server!!');
+  }, 
+
+  (req, res) => {
+    console.log('4st response');
+    res.send('4nd Hello From server!!');
+  }]
 )
 
 app.listen(7777, () => {
