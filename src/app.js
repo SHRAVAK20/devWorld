@@ -45,7 +45,7 @@ app.patch('/user/:userId', async (req, res) => {
 
   try{
 
-    const ALLOWED_UPDATES = ['skills', 'about', 'gender', 'age'];
+    const ALLOWED_UPDATES = ['skills', 'about', 'gender', 'age', 'photoUrl'];
 
     const isUpdateAllowed = Object.keys(data).every((k) => 
       ALLOWED_UPDATES.includes(k)
