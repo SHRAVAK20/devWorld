@@ -1,39 +1,35 @@
 const express = require('express');
+const connectDb = require('./config/database');
+const User = require('./models/user');
 
 const app = express();
-app.get('/user', (req, res) => {
-  res.send({"firstName": 'shravak', 'lastName': 'choudhary'})
+
+app.post('/signup', async(req, res) => {
+
+  const user = new User({
+    firstName: 'shravak',
+    lastName: 'choudhary',
+    email: 'srk@gmail.com',
+    age: 29,
+    password: 'srk@123'
+  })
+
+  try{
+    await user.save();
+    res.send('User added successfully');
+  } catch {
+    res.status(400).send('Error adding user to db');
+  }
 })
 
-app.post('/user', (req, res) => {
-  res.send('Data Saved successfully to DB!!!')
+connectDb().then(() => {
+  console.log('Connected to db successfully')
+
+  app.listen(7777, () => {
+    console.log('Server is successfully listem on port 7777...');
+  }
+);
+}).catch(() => {
+  console.log('Error in connceting to db');
 })
 
-app.use('/test', (req, res, next) => {
-  console.log('1st response');
-  next();
-  // res.send('1st Hello From server!!');
-}, 
-
-(req, res, next) => {
-  console.log('2st response');
-  // res.send('2nd Hello From server!!');
-  next();
-})
-
-app.use('/test', 
-  [(req, res, next) => {
-    console.log('3st response');
-    next();
-    // res.send('1st Hello From server!!');
-  }, 
-
-  (req, res) => {
-    console.log('4st response');
-    res.send('4nd Hello From server!!');
-  }]
-)
-
-app.listen(7777, () => {
-  console.log('Server is successfully listem on port 7777...');
-});
