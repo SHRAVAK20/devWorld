@@ -18,6 +18,25 @@ app.post('/signup', async(req, res) => {
   }
 })
 
+app.post('/user', async (req, res) => {
+  try{
+    console.log('req.body.emailId', req.body.emailId)
+    const users = await User.find({ emailId: req.body.emailId })
+    res.send(users)
+  } catch{
+    res.status(404).send('Unable to find any user with given emaiId')
+  }
+})
+
+app.get('/feed', async (req, res) => {
+  try{
+    const users = await User.find({});
+    res.send(users);
+  }catch {
+    res.status(404).send('Unable to find any user')
+  }
+})
+
 connectDb().then(() => {
   console.log('Connected to db successfully')
 
