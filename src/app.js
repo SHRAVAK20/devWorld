@@ -4,15 +4,11 @@ const User = require('./models/user');
 
 const app = express();
 
+app.use(express.json());
+
 app.post('/signup', async(req, res) => {
 
-  const user = new User({
-    firstName: 'shravak',
-    lastName: 'choudhary',
-    email: 'srk@gmail.com',
-    age: 29,
-    password: 'srk@123'
-  })
+  const user = new User(req.body)
 
   try{
     await user.save();
