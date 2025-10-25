@@ -35,6 +35,29 @@ app.post('/signup', async(req, res) => {
   }
 })
 
+app.post('/login', async(req, res) => {
+  try{
+    const {emailId, password} = req.body;
+
+    const user = await User.findOne({ emailId: emailId});
+
+    if(!user) {
+      throw new Error('Invalid credentials');
+    }
+
+    const isPasswordValid = await bcrypt.compare(password, user.password);
+
+    if (!isPasswordValid) {
+      throw new Error('Invalid credentials');
+    }
+
+    res.send('Login successful !!')
+
+  } catch(err) {
+    res.status(400).send('Error : '  + err.message);
+  }
+})
+
 app.post('/user', async (req, res) => {
   try{
     const users = await User.find({ emailId: req.body.emailId })
