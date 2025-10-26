@@ -11,6 +11,15 @@ const validateSignUpData =  (req) => {
   }
 }
 
+const validateEditProfileData = (req) => {
+  const allowedEditFileds = ['firstName', 'lastName', 'emailId', 'age', 'gender', 'about', 'photoUrl', 'skills'];
+
+  const isEditAllowed = Object.keys(req.body).every((field) => allowedEditFileds.includes(field));
+
+  return isEditAllowed;
+}
+
 module.exports = {
   validateSignUpData,
+  validateEditProfileData,
 }
