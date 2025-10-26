@@ -8,6 +8,7 @@ const userSchema = new mongoose.Schema({
     type: String,
     required: true,
     minLength: 4,
+    index: true,
   },
   lastName: {
     type: String,
