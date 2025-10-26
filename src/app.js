@@ -75,68 +75,7 @@ app.get('/profile', userAuth, async(req, res) => {
   }
 })
 
-app.post('/user', async (req, res) => {
-  try{
-    const users = await User.find({ emailId: req.body.emailId })
-    if(users.length === 0) {
-      res.send('No user exist with this email id')
-    }
-    res.send(users)
-  } catch(err) {
-    res.status(404).send('Unable to find any user with given emaiId ' + err.message)
-  }
-})
 
-app.delete('/user', async (req, res) => {
-  try{
-    const users = await User.findByIdAndDelete({ _id : req.body.userId })
-    res.send('User deleted successfully')
-  } catch(err) {
-    res.status(404).send('Unable to find any user with given emaiId ' + err.message)
-  }
-})
-
-app.patch('/user/:userId', async (req, res) => {
-  const userId = req.params?.userId;
-  const data = req.body;
-
-  try{
-
-    const ALLOWED_UPDATES = ['skills', 'about', 'gender', 'age', 'photoUrl'];
-
-    const isUpdateAllowed = Object.keys(data).every((k) => 
-      ALLOWED_UPDATES.includes(k)
-    );
-
-    if(!isUpdateAllowed) {
-      throw new Error('Update not allowed');
-    }
-
-    if(data.skills.length > 10) {
-      throw new Error('skills can nt be more than 10');
-    }
-
-    const user = await User.findByIdAndUpdate({_id: userId}, data, 
-      {
-        returnDocument : 'before',
-        runValidators: true,
-      }
-    );
-    console.log(user);
-    res.send('user updated successfully');
-  } catch(err) {
-    res.status(400).send('Something went worng ' + err.message)
-  }
-})
-
-app.get('/feed', async (req, res) => {
-  try{
-    const users = await User.find({});
-    res.send(users);
-  }catch(err) {
-    res.status(404).send('Unable to find any user')
-  }
-})
 
 connectDb().then(() => {
   console.log('Connected to db successfully')
