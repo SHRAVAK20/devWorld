@@ -46,16 +46,17 @@ app.post('/login', async(req, res) => {
     const user = await User.findOne({ emailId: emailId});
 
     if(!user) {
-      throw new Error('Invalid credentials');
+      throw new Error('Invalid credentialsss');
     }
 
-    const isPasswordValid = await bcrypt.compare(password, user.password);
+    const isPasswordValid = await user.validatePassword(password);
 
     if (!isPasswordValid) {
       throw new Error('Invalid credentials');
     } else {
 
-      const token = jwt.sign({_id: user._id}, 'DEV@Tinder$790', {expiresIn: '1d'});
+      const token = await user.getJWT();
+
       res.cookie('token', token);
       res.send('Login successful !!');
 
