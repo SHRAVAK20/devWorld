@@ -36,8 +36,6 @@ requestRouter.post('/request/send/:status/:toUserId', userAuth, async (req, res)
       ]
     })
 
-    console.log('existingConnectionRequest', existingConnectionRequest);
-
     if(existingConnectionRequest) {
       return res
               .status(400)
