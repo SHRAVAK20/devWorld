@@ -6,85 +6,22 @@ const { validateSignUpData } = require('./utils/validation');
 const cookieParser = require('cookie-parser')
 const jwt = require('jsonwebtoken');
 const { userAuth } = require('./middlewares/auth');
+const authRouter = require('./routes/auth');
+const profileRouter = require('./routes/profile');
+const requestRouter = require('./routes/request');
 
 const app = express();
 
 app.use(express.json());
 app.use(cookieParser());
 
-app.post('/signup', async(req, res) => {
 
-  try{
 
-    validateSignUpData(req);
+app.use('/', authRouter);
+app.use('/', profileRouter);
+app.use('/', requestRouter);
 
-    const {firstName, lastName, emailId, age, gender, skills, password} = req.body;
 
-    const passwordHash =  await bcrypt.hash(password, 10);
-
-    const user = new User({
-      firstName, 
-      lastName, 
-      emailId, 
-      age,
-      gender,
-      skills,
-      password: passwordHash,
-    })
-
-    await user.save();
-    res.send('User added successfully');
-  } catch(err) {
-    res.status(400).send('Error : '  + err.message);
-  }
-})
-
-app.post('/login', async(req, res) => {
-  try{
-    const {emailId, password} = req.body;
-
-    const user = await User.findOne({ emailId: emailId});
-
-    if(!user) {
-      throw new Error('Invalid credentialsss');
-    }
-
-    const isPasswordValid = await user.validatePassword(password);
-
-    if (!isPasswordValid) {
-      throw new Error('Invalid credentials');
-    } else {
-
-      const token = await user.getJWT();
-
-      res.cookie('token', token);
-      res.send('Login successful !!');
-
-    }
-
-  } catch(err) {
-    res.status(400).send('Error : '  + err.message);
-  }
-})
-
-app.get('/profile', userAuth, async(req, res) => {
-  try {
-    const user = req.user;
-    res.send(user);
-  } catch(err) {
-    res.status(400).send('Error : '  + err.message);
-  }
-})
-
-app.post('/sendconnectionrequest', userAuth, async (req, res) => {
-  
-  try {
-    const user = req.user;
-    res.send(user.firstName + ' Connection request sent');
-  } catch(err) {
-    res.status(400).send('Error : '  + err.message);
-  }
-})
 
 connectDb().then(() => {
   console.log('Connected to db successfully')
