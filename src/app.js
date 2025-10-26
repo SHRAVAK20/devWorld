@@ -3,10 +3,13 @@ const bcrypt = require('bcrypt');
 const connectDb = require('./config/database');
 const User = require('./models/user');
 const { validateSignUpData } = require('./utils/validation');
+const cookieParser = require('cookie-parser')
+const jwt = require('jsonwebtoken')
 
 const app = express();
 
 app.use(express.json());
+app.use(cookieParser());
 
 app.post('/signup', async(req, res) => {
 
@@ -49,10 +52,31 @@ app.post('/login', async(req, res) => {
 
     if (!isPasswordValid) {
       throw new Error('Invalid credentials');
+    } else {
+
+      const token = jwt.sign({_id: user._id}, 'DEV@Tinder$790');
+      res.cookie('token', token);
+      res.send('Login successful !!');
+
     }
 
-    res.send('Login successful !!')
+  } catch(err) {
+    res.status(400).send('Error : '  + err.message);
+  }
+})
 
+app.get('/profile', async(req, res) => {
+  try {
+    const cookies = req.cookies;
+    const { token } = cookies;
+
+    const decodedMessage = jwt.verify(token, 'DEV@Tinder$790');
+
+    const { _id } = decodedMessage;
+
+    const user = await User.findById(_id);
+
+    res.send(user);
   } catch(err) {
     res.status(400).send('Error : '  + err.message);
   }
