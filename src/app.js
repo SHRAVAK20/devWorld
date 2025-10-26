@@ -55,7 +55,7 @@ app.post('/login', async(req, res) => {
       throw new Error('Invalid credentials');
     } else {
 
-      const token = jwt.sign({_id: user._id}, 'DEV@Tinder$790');
+      const token = jwt.sign({_id: user._id}, 'DEV@Tinder$790', {expiresIn: '1d'});
       res.cookie('token', token);
       res.send('Login successful !!');
 
