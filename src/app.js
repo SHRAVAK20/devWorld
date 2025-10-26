@@ -4,7 +4,8 @@ const connectDb = require('./config/database');
 const User = require('./models/user');
 const { validateSignUpData } = require('./utils/validation');
 const cookieParser = require('cookie-parser')
-const jwt = require('jsonwebtoken')
+const jwt = require('jsonwebtoken');
+const { userAuth } = require('./middlewares/auth');
 
 const app = express();
 
@@ -65,17 +66,9 @@ app.post('/login', async(req, res) => {
   }
 })
 
-app.get('/profile', async(req, res) => {
+app.get('/profile', userAuth, async(req, res) => {
   try {
-    const cookies = req.cookies;
-    const { token } = cookies;
-
-    const decodedMessage = jwt.verify(token, 'DEV@Tinder$790');
-
-    const { _id } = decodedMessage;
-
-    const user = await User.findById(_id);
-
+    const user = req.user;
     res.send(user);
   } catch(err) {
     res.status(400).send('Error : '  + err.message);
