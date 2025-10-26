@@ -75,7 +75,15 @@ app.get('/profile', userAuth, async(req, res) => {
   }
 })
 
-
+app.post('/sendconnectionrequest', userAuth, async (req, res) => {
+  
+  try {
+    const user = req.user;
+    res.send(user.firstName + ' Connection request sent');
+  } catch(err) {
+    res.status(400).send('Error : '  + err.message);
+  }
+})
 
 connectDb().then(() => {
   console.log('Connected to db successfully')
